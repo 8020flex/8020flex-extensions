@@ -1,0 +1,25 @@
+{
+  "id": "com.8020flex.hello-world",
+  "name": "Hello World",
+  "version": "1.0.0",
+  "description": "A simple hello world extension to demonstrate the extension system",
+  "author": "8020flex Team",
+  "license": "MIT",
+  "permissions": ["listen:events", "emit:events"],
+  "entry_point": "src.extension:HelloWorldExtension",
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "greeting": {
+        "type": "string",
+        "default": "Hello",
+        "description": "The greeting to use"
+      }
+    }
+  },
+  "config_defaults": {
+    "greeting": "Hello"
+  },
+  "tags": ["demo", "hello-world", "sample"],
+  "capabilities": ["Prints a greeting when enabled"]
+}

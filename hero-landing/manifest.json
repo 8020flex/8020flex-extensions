@@ -1,0 +1,166 @@
+{
+  "id": "com.8020flex.hero-landing",
+  "name": "Hero Landing Page",
+  "version": "1.0.0",
+  "description": "A visually compelling, branded landing page that serves as the 'Front Door' to the platform with customizable hero section, Google-style search, and announcements.",
+  "author": "8020flex Team <team@8020flex.dev>",
+  "homepage": "https://github.com/8020flex/8020flex",
+  "license": "MIT",
+
+  "permissions": [
+    "listen:events",
+    "emit:events",
+    "register:routes",
+    "register:slots",
+    "admin:config"
+  ],
+
+  "entry_point": "src.extension:HeroLandingExtension",
+
+  "ui_bundle": "ui/dist/index.js",
+  "ui_slots": [
+    {
+      "slot_id": "HOME_ROUTE",
+      "component_name": "HeroLandingPage",
+      "priority": 100,
+      "props": {
+        "layout": "fullscreen"
+      }
+    }
+  ],
+
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "hero_title": {
+        "type": "string",
+        "default": "Welcome to 8020flex",
+        "description": "Main hero title. Supports template: {{user.name}}"
+      },
+      "hero_subtitle": {
+        "type": "string",
+        "default": "Your Grounded Applications Platform",
+        "description": "Subtitle displayed below the hero title"
+      },
+      "background_variant": {
+        "type": "string",
+        "enum": ["aurora", "mesh", "solid", "liquid"],
+        "default": "aurora",
+        "description": "Background visual style"
+      },
+      "show_search": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the central search bar"
+      },
+      "show_announcements": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the announcements section"
+      },
+      "announcement_content": {
+        "type": "string",
+        "default": "",
+        "description": "Markdown content for announcements banner"
+      },
+      "quick_links": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "icon": { "type": "string" },
+            "href": { "type": "string" }
+          },
+          "required": ["title", "href"]
+        },
+        "default": [],
+        "description": "Quick navigation cards below search"
+      },
+      "liquid_glass_enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable Liquid Glass effect on hero card (degrades gracefully)"
+      },
+      "accent_color": {
+        "type": "string",
+        "default": "#6366f1",
+        "description": "Primary accent color for the landing page"
+      }
+    },
+    "required": []
+  },
+
+  "config_defaults": {
+    "hero_title": "Welcome to 8020flex",
+    "hero_subtitle": "Your Grounded Applications Platform",
+    "background_variant": "aurora",
+    "show_search": true,
+    "show_announcements": true,
+    "announcement_content": "",
+    "quick_links": [
+      {
+        "title": "Catalog",
+        "description": "Browse all entities",
+        "icon": "book-open",
+        "href": "/catalog"
+      },
+      {
+        "title": "Graph",
+        "description": "Explore relationships",
+        "icon": "git-branch",
+        "href": "/graph"
+      },
+      {
+        "title": "Settings",
+        "description": "Configure your workspace",
+        "icon": "settings",
+        "href": "/settings"
+      }
+    ],
+    "liquid_glass_enabled": true,
+    "accent_color": "#6366f1"
+  },
+
+  "tags": ["landing-page", "homepage", "branding", "visual", "search"],
+
+  "agent_capabilities": {
+    "role": "Landing Page Designer",
+    "description": "Controls the appearance and content of the platform's hero landing page",
+    "when_to_use": [
+      "User wants to customize the homepage appearance",
+      "User asks to change the landing page title, subtitle, or background",
+      "User wants to add or remove quick links from the homepage",
+      "User asks about announcements or system news",
+      "User wants to enable or disable visual effects like Liquid Glass"
+    ],
+    "tools": {
+      "get_homepage_settings": "Get current homepage configuration",
+      "set_hero_text": "Update the hero title and subtitle",
+      "set_background_style": "Change background to aurora, mesh, solid, or liquid",
+      "toggle_liquid_glass": "Enable or disable the Liquid Glass 3D effect",
+      "set_announcement": "Update the announcements banner content",
+      "set_accent_color": "Change the primary accent color (hex format)",
+      "add_quick_link": "Add a navigation card to the homepage",
+      "remove_quick_link": "Remove a navigation card by title",
+      "toggle_search": "Show or hide the search bar"
+    },
+    "example_prompts": [
+      "Change the homepage background to liquid style",
+      "Update the hero title to 'Welcome to Acme Corp'",
+      "Add a quick link to the API documentation",
+      "Disable the search bar on the landing page",
+      "Set the accent color to blue"
+    ]
+  },
+
+  "capabilities": [
+    "Renders a branded hero landing page as the platform entry point",
+    "Provides a Google-style search bar for instant access to catalog",
+    "Displays configurable announcements and system news",
+    "Supports multiple background styles: aurora, mesh, solid, liquid",
+    "Allows FlexMind to customize homepage appearance via natural language",
+    "Shows quick navigation cards to key platform areas"
+  ]
+}

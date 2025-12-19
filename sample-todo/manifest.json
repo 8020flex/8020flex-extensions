@@ -1,0 +1,120 @@
+{
+  "id": "com.8020flex.sample-todo",
+  "name": "Sample Todo",
+  "version": "1.0.0",
+  "description": "A comprehensive sample extension demonstrating all 8020flex extension system capabilities including event handling, API routes, configuration, and dashboard widgets.",
+  "author": "8020flex Team <team@8020flex.dev>",
+  "homepage": "https://github.com/8020flex/sample-todo",
+  "license": "MIT",
+
+  "permissions": [
+    "read:db",
+    "write:db",
+    "listen:events",
+    "emit:events",
+    "register:routes",
+    "register:slots"
+  ],
+
+  "entry_point": "src.extension:TodoExtension",
+
+  "ui_bundle": "ui/dist/index.js",
+  "ui_slots": [
+    {
+      "slot_id": "DASHBOARD_WIDGET",
+      "component_name": "TodoWidget",
+      "priority": 100,
+      "props": {
+        "title": "My Todos",
+        "w": 2,
+        "h": 2
+      }
+    },
+    {
+      "slot_id": "SIDEBAR_NAV",
+      "component_name": "TodoNavItem",
+      "priority": 50,
+      "props": {
+        "navItem": {
+          "id": "todos",
+          "href": "/todos",
+          "label": "Todos",
+          "icon": "Zap",
+          "permission": "public",
+          "section": "primary"
+        }
+      }
+    },
+    {
+      "slot_id": "EXTENSION_PAGE",
+      "component_name": "TodoPage",
+      "priority": 100,
+      "props": {
+        "route": "/todos",
+        "title": "Todo List"
+      }
+    }
+  ],
+
+  "event_subscriptions": [
+    {
+      "event_pattern": "todo.*",
+      "handler": "handle_todo_event"
+    },
+    {
+      "event_pattern": "entity.created",
+      "handler": "handle_entity_created",
+      "filter": {
+        "kind": "todo"
+      }
+    }
+  ],
+
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "max_items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 10,
+        "description": "Maximum number of todo items to display in the widget"
+      },
+      "show_completed": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether to show completed todos in the list"
+      },
+      "default_priority": {
+        "type": "string",
+        "enum": ["low", "medium", "high"],
+        "default": "medium",
+        "description": "Default priority for new todos"
+      },
+      "notification_enabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "Send notifications when todos are due"
+      }
+    },
+    "required": []
+  },
+
+  "config_defaults": {
+    "max_items": 10,
+    "show_completed": true,
+    "default_priority": "medium",
+    "notification_enabled": false
+  },
+
+  "dependencies": [],
+  "core_version": ">=0.1.0",
+
+  "tags": ["productivity", "todos", "sample", "widget", "dashboard"],
+  "capabilities": [
+    "Adds a todo widget to the dashboard",
+    "Provides API endpoints for CRUD operations on todos",
+    "Listens to entity events for integration",
+    "Demonstrates all extension system features"
+  ]
+}
